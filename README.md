@@ -1,0 +1,77 @@
+# CrossExam
+
+**Two-sided evidence dockets for any claim — prosecutor, defense, and the gaps between them.**
+
+Paste a factual claim. CrossExam fans out **dual-rail** source gatherers (support vs challenge), scores and dedupes hits, then emits a durable **Evidence Docket** (JSON + Markdown) with citations, contradiction notes, coverage gaps, and a confidence band. This is a workflow artifact for diligence and fact packs — not a chat UI.
+
+Built for the Zyrelyx Global AI Hackathon (Dec 1–7, 2026): free/public APIs only; optional LLM never required.
+
+## Architecture (short)
+
+```
+claim → Normalizer → Orchestrator (PRO ∥ CON)
+                         ↓
+              Source adapters (timeout + circuit breaker)
+                         ↓
+              Scorer → Extractive synthesizer → Auditor → Docket store
+```
+
+- **Adapters:** Wikipedia/Wikidata, CrossRef, arXiv, Hacker News Algolia, Reddit public JSON
+- **Default synthesis:** extractive snippets + templates (`synthesis_mode=extractive`)
+- **Optional LLM:** set `LLM_API_KEY` later; missing/failing keys fall back automatically
+- **Failure model:** per-adapter soft-fail; docket may be `ready`, `degraded`, or `failed`
+
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the full design.
+
+## Quick start
+
+```bash
+cd repo
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e ".[dev]"
+
+# tests
+pytest -q
+
+# offline end-to-end smoke (fixture claim → docket file)
+bash scripts/smoke_live.sh
+
+# API + UI
+uvicorn src.api.app:app --host 0.0.0.0 --port 8000
+# open http://127.0.0.1:8000
+```
+
+Offline fixture buttons in the UI run the real pipeline against cached adapter payloads under `fixtures/cached/` (no API keys, no network).
+
+### Useful endpoints
+
+| Method | Path | Purpose |
+|--------|------|---------|
+| GET | `/health` | Liveness |
+| GET | `/api/fixtures` | Canned claims |
+| POST | `/api/dockets` | `{ "claim": "…", "fixture": "mrna-hospitalization"? }` |
+| GET | `/api/dockets/:id` | Poll docket JSON |
+| GET | `/api/dockets/:id/markdown` | Markdown export |
+
+## Third-party disclosure
+
+| Component | Role | License / access |
+|-----------|------|------------------|
+| [FastAPI](https://fastapi.tiangolo.com/) | HTTP API | MIT |
+| [Uvicorn](https://www.uvicorn.org/) | ASGI server | BSD-3-Clause |
+| [httpx](https://www.python-httpx.org/) | Async HTTP client | BSD-3-Clause |
+| [Pydantic](https://docs.pydantic.dev/) | Schema validation | MIT |
+| [pytest](https://pytest.org/) / [respx](https://lundberg.github.io/respx/) | Tests | MIT |
+| Wikipedia REST / MediaWiki API | Source adapter | Free public API; attribution via citations |
+| Wikidata `wbsearchentities` | Entity grounding | Free public API |
+| [CrossRef](https://api.crossref.org/) Works API | Scholarly metadata | Free polite pool |
+| [arXiv](https://arxiv.org/help/api) API | Preprint search | Free public API |
+| [HN Algolia](https://hn.algolia.com/api) | Discussion search | Free public API |
+| Reddit `.json` search | Optional discussion search | Public JSON endpoints |
+
+No paid search or paid LLM is required for the demo path. Design ideas only were informed by prior evidence-packing workflows; all application code in this repo is written fresh for this sprint.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
