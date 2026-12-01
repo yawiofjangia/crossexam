@@ -1,0 +1,14 @@
+[
+  {
+    "id": "mrna-hospitalization",
+    "label": "mRNA vaccines & hospitalization",
+    "claim": "mRNA vaccines reduce hospitalization from COVID-19",
+    "offline": true
+  },
+  {
+    "id": "climate-human-cause",
+    "label": "Human-caused warming",
+    "claim": "Human activities are the primary cause of observed global warming since the mid-20th century",
+    "offline": true
+  }
+]

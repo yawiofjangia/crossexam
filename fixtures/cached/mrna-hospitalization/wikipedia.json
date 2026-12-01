@@ -1,0 +1,31 @@
+{
+  "pages": [
+    {
+      "title": "COVID-19 vaccine",
+      "extract": "COVID-19 vaccines provide acquired immunity against severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2). Multiple large studies found mRNA vaccines substantially reduce the risk of hospitalization and death from COVID-19, especially before the emergence of later variants with greater immune escape.",
+      "content_urls": {
+        "desktop": {
+          "page": "https://en.wikipedia.org/wiki/COVID-19_vaccine"
+        }
+      }
+    },
+    {
+      "title": "COVID-19 vaccine misinformation and hesitancy",
+      "extract": "Misinformation and hesitancy related to COVID-19 vaccines have circulated widely. Critics have pointed to rare adverse events, waning effectiveness against infection over time, and unequal access, while public-health agencies continue to recommend vaccination to prevent severe disease.",
+      "content_urls": {
+        "desktop": {
+          "page": "https://en.wikipedia.org/wiki/COVID-19_vaccine_misinformation_and_hesitancy"
+        }
+      }
+    }
+  ],
+  "wikidata": {
+    "search": [
+      {
+        "id": "Q87719485",
+        "label": "COVID-19 vaccine",
+        "description": "vaccine designed to provide acquired immunity against SARS-CoV-2"
+      }
+    ]
+  }
+}

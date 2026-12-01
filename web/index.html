@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CrossExam — two-sided evidence dockets</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+  <main class="shell">
+    <header class="hero">
+      <p class="brand">CrossExam</p>
+      <h1 class="tagline">Two-sided evidence dockets for any claim</h1>
+      <p class="lede">Paste a factual claim. Prosecutor and Defense gather in parallel. You get a docket — not a chat reply.</p>
+    </header>
+
+    <section class="composer" aria-label="Claim input">
+      <label for="claim">Claim</label>
+      <textarea id="claim" rows="3" placeholder="e.g. mRNA vaccines reduce hospitalization from COVID-19"></textarea>
+      <div class="composer-actions">
+        <button type="button" id="run" class="cta">Build docket</button>
+        <div id="fixture-buttons" class="fixtures" aria-label="Offline fixture claims"></div>
+      </div>
+      <p id="status" class="status" role="status"></p>
+    </section>
+
+    <section class="rails" aria-live="polite">
+      <div class="rail rail-pro">
+        <h2>Prosecutor</h2>
+        <p class="rail-meta" id="pro-meta">Waiting</p>
+        <ul id="pro-list"></ul>
+      </div>
+      <div class="rail rail-con">
+        <h2>Defense</h2>
+        <p class="rail-meta" id="con-meta">Waiting</p>
+        <ul id="con-list"></ul>
+      </div>
+    </section>
+
+    <section class="docket" id="docket" hidden>
+      <div class="docket-head">
+        <h2>Evidence docket</h2>
+        <div class="docket-actions">
+          <a id="export-md" href="#" download="docket.md">Markdown</a>
+          <a id="export-json" href="#" download="docket.json">JSON</a>
+        </div>
+      </div>
+      <p class="confidence" id="confidence"></p>
+      <div class="meta-row">
+        <span id="synth-mode"></span>
+        <span id="diversity"></span>
+        <span id="overlap"></span>
+      </div>
+      <h3>Contradictions</h3>
+      <ul id="contradictions"></ul>
+      <h3>Open questions / gaps</h3>
+      <ul id="gaps"></ul>
+      <details class="diagnostics">
+        <summary>Adapter diagnostics</summary>
+        <ul id="diag-list"></ul>
+      </details>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

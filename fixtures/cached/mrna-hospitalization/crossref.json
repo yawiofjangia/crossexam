@@ -1,0 +1,20 @@
+{
+  "message": {
+    "items": [
+      {
+        "DOI": "10.1056/NEJMoa2115481",
+        "title": ["Effectiveness of Covid-19 Vaccines against Hospitalization"],
+        "abstract": "In this study, mRNA COVID-19 vaccines were highly effective against COVID-19-associated hospitalization among adults, with vaccine effectiveness estimates above 85 percent during periods of Alpha and Delta predominance.",
+        "URL": "https://doi.org/10.1056/NEJMoa2115481",
+        "published-print": { "date-parts": [[2021, 11, 4]] }
+      },
+      {
+        "DOI": "10.1016/S0140-6736(21)02183-8",
+        "title": ["Waning effectiveness of COVID-19 vaccines"],
+        "abstract": "Protection against SARS-CoV-2 infection waned after full vaccination, although protection against hospital admission remained more durable. Booster doses restored protection against severe outcomes.",
+        "URL": "https://doi.org/10.1016/S0140-6736(21)02183-8",
+        "published-print": { "date-parts": [[2021, 12]] }
+      }
+    ]
+  }
+}

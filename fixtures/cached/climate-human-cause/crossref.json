@@ -1,0 +1,20 @@
+{
+  "message": {
+    "items": [
+      {
+        "DOI": "10.1017/9781009157896",
+        "title": ["Climate Change 2021: The Physical Science Basis"],
+        "abstract": "It is unequivocal that human influence has warmed the atmosphere, ocean and land. Human-induced climate change is already affecting many weather and climate extremes in every region across the globe.",
+        "URL": "https://doi.org/10.1017/9781009157896",
+        "published-print": { "date-parts": [[2021]] }
+      },
+      {
+        "DOI": "10.1002/wcc.321",
+        "title": ["Uncertainty and the IPCC assessment process"],
+        "abstract": "Uncertainty characterization remains central to climate assessments. While attribution of warming to human activities is robust, projections of regional impacts and tipping elements carry larger uncertainty ranges that critics sometimes overstate as undermining the core attribution conclusion.",
+        "URL": "https://doi.org/10.1002/wcc.321",
+        "published-online": { "date-parts": [[2015]] }
+      }
+    ]
+  }
+}

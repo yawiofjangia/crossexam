@@ -1,0 +1,18 @@
+{
+  "hits": [
+    {
+      "objectID": "28765432",
+      "title": "CDC: mRNA vaccines remain effective against hospitalization",
+      "url": "https://www.cdc.gov/mmwr/volumes/71/wr/mm7104e2.htm",
+      "created_at": "2022-01-21T12:00:00.000Z",
+      "story_text": null
+    },
+    {
+      "objectID": "29111223",
+      "title": "Debate: How much do boosters add against Omicron hospitalization?",
+      "url": "https://news.ycombinator.com/item?id=29111223",
+      "created_at": "2022-02-10T08:00:00.000Z",
+      "story_text": "Thread discussing waning infection protection vs more durable hospitalization protection after mRNA vaccination."
+    }
+  ]
+}

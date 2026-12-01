@@ -1,0 +1,31 @@
+{
+  "pages": [
+    {
+      "title": "Scientific consensus on climate change",
+      "extract": "There is a strong scientific consensus that the Earth is warming and that this warming is primarily caused by human activities, especially greenhouse gas emissions from fossil fuels. Multiple independent assessments, including IPCC reports, attribute most of the observed warming since the mid-20th century to anthropogenic drivers.",
+      "content_urls": {
+        "desktop": {
+          "page": "https://en.wikipedia.org/wiki/Scientific_consensus_on_climate_change"
+        }
+      }
+    },
+    {
+      "title": "Climate change denial",
+      "extract": "Climate change denial includes claims that the scientific consensus is exaggerated or that natural variability dominates. Such positions are rejected by the overwhelming majority of climate scientists and scientific organizations, though public debate and political controversy persist.",
+      "content_urls": {
+        "desktop": {
+          "page": "https://en.wikipedia.org/wiki/Climate_change_denial"
+        }
+      }
+    }
+  ],
+  "wikidata": {
+    "search": [
+      {
+        "id": "Q125928",
+        "label": "climate change",
+        "description": "current rise in Earth's average temperature and related large-scale shifts in weather patterns"
+      }
+    ]
+  }
+}
