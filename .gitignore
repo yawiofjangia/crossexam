@@ -7,5 +7,5 @@ dist/
 build/
 *.egg-info/
 .pytest_cache/
-dockets/
+/dockets/
 .DS_Store
