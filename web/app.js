@@ -1,8 +1,13 @@
+const DEMO_CLAIM = "mRNA vaccines reduce hospitalization from COVID-19";
+
 const claimEl = document.getElementById("claim");
 const runBtn = document.getElementById("run");
+const prefillBtn = document.getElementById("prefill");
 const statusEl = document.getElementById("status");
 const fixtureBox = document.getElementById("fixture-buttons");
 const docketEl = document.getElementById("docket");
+const proProgress = document.getElementById("pro-progress");
+const conProgress = document.getElementById("con-progress");
 
 let activeFixture = null;
 let pollTimer = null;
@@ -29,11 +34,30 @@ async function loadFixtures() {
   }
 }
 
+function setRailProgress(side, { gathering, cards, terminal }) {
+  const bar = side === "pro" ? proProgress : conProgress;
+  const meta = document.getElementById(`${side}-meta`);
+  bar.classList.remove("is-gathering", "is-done", "is-idle");
+  if (terminal) {
+    bar.classList.add("is-done");
+    bar.style.width = "100%";
+    meta.textContent = cards.length ? `${cards.length} evidence cards` : "No cards";
+  } else if (gathering) {
+    bar.classList.add("is-gathering");
+    bar.style.width = cards.length ? `${Math.min(90, 25 + cards.length * 12)}%` : "35%";
+    meta.textContent = cards.length
+      ? `Gathering… ${cards.length} so far`
+      : "Gathering…";
+  } else {
+    bar.classList.add("is-idle");
+    bar.style.width = "0%";
+    meta.textContent = "Waiting";
+  }
+}
+
 function renderCards(side, cards) {
   const list = document.getElementById(`${side}-list`);
-  const meta = document.getElementById(`${side}-meta`);
   list.innerHTML = "";
-  meta.textContent = cards.length ? `${cards.length} evidence cards` : "No cards yet";
   for (const card of cards) {
     const li = document.createElement("li");
     li.innerHTML = `
@@ -51,10 +75,17 @@ function renderCards(side, cards) {
 }
 
 function renderDocket(d) {
-  renderCards("pro", (d.sides && d.sides.pro) || []);
-  renderCards("con", (d.sides && d.sides.con) || []);
+  const pro = (d.sides && d.sides.pro) || [];
+  const con = (d.sides && d.sides.con) || [];
+  renderCards("pro", pro);
+  renderCards("con", con);
 
   const terminal = ["ready", "degraded", "failed"].includes(d.status);
+  const gathering = !terminal && ["queued", "gathering", "scoring", "synthesizing", "auditing"].includes(d.status);
+
+  setRailProgress("pro", { gathering, cards: pro, terminal });
+  setRailProgress("con", { gathering, cards: con, terminal });
+
   if (!terminal && d.status) {
     statusEl.textContent = `Status: ${d.status} · stage ${d.diagnostics?.stage || "…"}`;
     docketEl.hidden = true;
@@ -64,7 +95,10 @@ function renderDocket(d) {
   docketEl.hidden = false;
   const band = d.confidence?.band || "low";
   const rationale = d.confidence?.rationale || "";
-  document.getElementById("confidence").textContent = `Confidence: ${band} — ${rationale}`;
+  const confEl = document.getElementById("confidence");
+  confEl.textContent = `Confidence: ${band} — ${rationale}`;
+  confEl.dataset.band = band;
+
   document.getElementById("synth-mode").textContent = `Synthesis: ${d.synthesis_mode}`;
   document.getElementById("diversity").textContent = `Source diversity: ${d.source_diversity ?? 0}`;
   document.getElementById("overlap").textContent = `Both-sides overlap: ${d.both_sides_overlap ?? 0}`;
@@ -95,7 +129,8 @@ function renderDocket(d) {
   diag.innerHTML = "";
   for (const a of d.diagnostics?.adapters || []) {
     const li = document.createElement("li");
-    li.textContent = `${a.source_id}: ${a.status} hits=${a.hits} (${a.elapsed_ms} ms) ${a.detail || ""}`;
+    const reason = a.detail ? ` — ${a.detail}` : "";
+    li.textContent = `${a.source_id}: ${a.status} hits=${a.hits} (${a.elapsed_ms} ms)${reason}`;
     diag.appendChild(li);
   }
 
@@ -145,8 +180,8 @@ async function startDocket() {
   docketEl.hidden = true;
   document.getElementById("pro-list").innerHTML = "";
   document.getElementById("con-list").innerHTML = "";
-  document.getElementById("pro-meta").textContent = "Gathering…";
-  document.getElementById("con-meta").textContent = "Gathering…";
+  setRailProgress("pro", { gathering: true, cards: [], terminal: false });
+  setRailProgress("con", { gathering: true, cards: [], terminal: false });
 
   const body = { claim };
   if (activeFixture) body.fixture = activeFixture;
@@ -170,6 +205,13 @@ async function startDocket() {
     runBtn.disabled = false;
   }
 }
+
+prefillBtn.addEventListener("click", () => {
+  claimEl.value = DEMO_CLAIM;
+  activeFixture = null;
+  claimEl.focus();
+  statusEl.textContent = "Demo claim prefilled — press Build docket when ready.";
+});
 
 runBtn.addEventListener("click", () => {
   activeFixture = null;

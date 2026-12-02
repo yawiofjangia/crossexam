@@ -23,7 +23,7 @@
       <textarea id="claim" rows="3" placeholder="e.g. mRNA vaccines reduce hospitalization from COVID-19"></textarea>
       <div class="composer-actions">
         <button type="button" id="run" class="cta">Build docket</button>
-        <div id="fixture-buttons" class="fixtures" aria-label="Offline fixture claims"></div>
+        <button type="button" id="prefill" class="ghost">Prefill demo claim</button>
       </div>
       <p id="status" class="status" role="status"></p>
     </section>
@@ -31,11 +31,13 @@
     <section class="rails" aria-live="polite">
       <div class="rail rail-pro">
         <h2>Prosecutor</h2>
+        <div class="progress-track" aria-hidden="true"><div class="progress-bar" id="pro-progress"></div></div>
         <p class="rail-meta" id="pro-meta">Waiting</p>
         <ul id="pro-list"></ul>
       </div>
       <div class="rail rail-con">
         <h2>Defense</h2>
+        <div class="progress-track" aria-hidden="true"><div class="progress-bar" id="con-progress"></div></div>
         <p class="rail-meta" id="con-meta">Waiting</p>
         <ul id="con-list"></ul>
       </div>
@@ -64,6 +66,11 @@
         <ul id="diag-list"></ul>
       </details>
     </section>
+
+    <details class="offline-fixtures">
+      <summary>Offline fixtures (cached adapters)</summary>
+      <div id="fixture-buttons" class="fixtures" aria-label="Offline fixture claims"></div>
+    </details>
   </main>
   <script src="/static/app.js"></script>
 </body>
