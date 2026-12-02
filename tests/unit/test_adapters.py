@@ -46,7 +46,7 @@ async def test_adapter_failure_isolated():
     assert isinstance(result, AdapterResult)
     assert result.hits == []
     assert result.diag is not None
-    assert result.diag.status == "error"
+    assert result.diag.status == "failed"
     assert adapter.circuit.failures == 1
 
 
