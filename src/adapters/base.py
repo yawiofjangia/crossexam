@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 import time
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
@@ -19,6 +20,20 @@ logger = logging.getLogger(__name__)
 USER_AGENT = "CrossExam/0.1 (hackathon; +https://github.com/yawiofjangia/crossexam)"
 DEFAULT_TIMEOUT_MS = 8_000
 DEFAULT_MAX_RESULTS = 5
+
+
+def _httpx_client(**kwargs: Any) -> httpx.AsyncClient:
+    """Build an AsyncClient that survives broken NO_PROXY entries (e.g. `[::1]`).
+
+    httpx's env proxy parser rejects bracketed IPv6 in NO_PROXY. We honor an
+    explicit HTTPS_PROXY/HTTP_PROXY when present and otherwise disable trust_env.
+    """
+    proxy = os.getenv("HTTPS_PROXY") or os.getenv("HTTP_PROXY") or os.getenv("https_proxy") or os.getenv("http_proxy")
+    opts: dict[str, Any] = {"follow_redirects": True, "trust_env": False}
+    opts.update(kwargs)
+    if proxy:
+        opts["proxy"] = proxy
+    return httpx.AsyncClient(**opts)
 
 
 @dataclass
@@ -110,7 +125,7 @@ class BaseAdapter(ABC):
             return AdapterResult(
                 diag=AdapterDiag(
                     source_id=self.source_id,
-                    status="error",
+                    status="failed",
                     elapsed_ms=elapsed,
                     detail=str(exc)[:200],
                 )
@@ -132,7 +147,7 @@ class BaseAdapter(ABC):
         backoff = 0.5
         for attempt in range(retries + 1):
             try:
-                async with httpx.AsyncClient(timeout=timeout, follow_redirects=True) as client:
+                async with _httpx_client(timeout=timeout) as client:
                     resp = await client.get(url, params=params, headers=hdrs)
                     if resp.status_code in (429, 503) and attempt < retries:
                         import asyncio
@@ -163,7 +178,7 @@ class BaseAdapter(ABC):
     ) -> str:
         timeout = self.timeout_ms / 1000.0
         try:
-            async with httpx.AsyncClient(timeout=timeout, follow_redirects=True) as client:
+            async with _httpx_client(timeout=timeout) as client:
                 resp = await client.get(
                     url,
                     params=params,

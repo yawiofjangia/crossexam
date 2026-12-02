@@ -128,7 +128,7 @@ async def run_pipeline(
     for item in gathered:
         if isinstance(item, Exception):
             diags.append(
-                AdapterDiag(source_id="unknown", status="error", detail=str(item)[:200])
+                AdapterDiag(source_id="unknown", status="failed", detail=str(item)[:200])
             )
             continue
         results.append(item)
@@ -187,18 +187,24 @@ async def run_pipeline(
     docket.diagnostics.stage = "done"
 
     any_cards = bool(pro_cards or con_cards)
+    any_adapter_issue = any(s != "ok" for s in statuses) if statuses else True
     all_failed = all(s != "ok" for s in statuses) if statuses else True
     if not any_cards and all_failed:
         docket.status = "failed"
         docket.message = (
             "All source adapters failed. Try a fixture claim, or retry when upstream APIs recover."
         )
-    elif gaps and (not pro_cards or not con_cards or any(s != "ok" for s in statuses)):
+    elif any_cards and (any_adapter_issue or not pro_cards or not con_cards):
+        # Architecture: degraded when usable cards exist but some adapters failed
+        # or a rail stayed empty.
         docket.status = "degraded"
         docket.message = "Docket produced with partial sources or coverage gaps."
-    else:
+    elif any_cards:
         docket.status = "ready"
         docket.message = None
+    else:
+        docket.status = "failed"
+        docket.message = "No evidence cards could be assembled for this claim."
 
     await _maybe_await(on_progress, docket)
     logger.info(

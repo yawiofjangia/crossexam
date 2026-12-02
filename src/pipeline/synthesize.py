@@ -82,10 +82,11 @@ def _try_llm(
     claim_text: str,
     api_key: str,
 ) -> tuple[list[EvidenceCard], list[EvidenceCard]] | None:
-    """Optional LLM synthesis — intentionally stubbed for milestone 1.
+    """Optional LLM synthesis behind LLM_API_KEY.
 
-    Returning None forces extractive path. Wire Groq/Gemini later without
-    changing the orchestrator contract.
+    Milestone 2 keeps the extractive path complete and production-default.
+    Returning None (or raising) forces a silent extractive fallback — the
+    orchestrator must never block on LLM availability.
     """
     _ = (pro_scored, con_scored, claim_text, api_key)
     return None

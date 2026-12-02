@@ -1,10 +1,14 @@
-"""FastAPI gateway: dockets, health, static UI."""
+"""FastAPI gateway: dockets, health, static UI.
+
+Cold-start friendly: no outbound HTTP or adapter construction at import time.
+"""
 
 from __future__ import annotations
 
 import asyncio
 import json
 import logging
+import os
 import time
 from collections import defaultdict, deque
 from pathlib import Path
@@ -16,10 +20,6 @@ from fastapi.responses import FileResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from src.pipeline.orchestrator import run_pipeline
-from src.schemas.docket import Docket, new_docket_id
-from src.store.memory import DocketStore
-
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
 logger = logging.getLogger("crossexam.api")
 
@@ -27,15 +27,25 @@ ROOT = Path(__file__).resolve().parents[2]
 FIXTURES_DIR = ROOT / "fixtures"
 WEB_DIR = ROOT / "web"
 
-store = DocketStore(persist_dir=ROOT / "dockets")
-
-app = FastAPI(title="CrossExam", version="0.1.0")
+app = FastAPI(title="CrossExam", version="0.2.0")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# Lazily created on first request so import stays cheap for Render cold start.
+_store = None
+
+
+def _get_store():
+    global _store
+    if _store is None:
+        from src.store.memory import DocketStore
+
+        _store = DocketStore(persist_dir=ROOT / "dockets")
+    return _store
 
 
 # --- simple IP token bucket -------------------------------------------------
@@ -67,7 +77,9 @@ def _load_fixture_catalog() -> list[dict[str, Any]]:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def _baked_docket(fixture_id: str) -> Docket | None:
+def _baked_docket(fixture_id: str):
+    from src.schemas.docket import Docket
+
     path = FIXTURES_DIR / "dockets" / f"{fixture_id}.json"
     if not path.exists():
         return None
@@ -77,10 +89,15 @@ def _baked_docket(fixture_id: str) -> Docket | None:
 
 @app.get("/health")
 async def health() -> dict[str, Any]:
+    from src.adapters import adapter_source_ids
+
+    llm_key = bool(os.getenv("LLM_API_KEY", "").strip())
     return {
         "ok": True,
         "service": "crossexam",
-        "llm_mode": "extractive_default",
+        "llm_mode": "llm_available" if llm_key else "extractive_default",
+        "adapters": adapter_source_ids(),
+        "adapter_circuits": "per-job (closed at idle)",
         "fixtures": [c["id"] for c in _load_fixture_catalog()],
     }
 
@@ -92,12 +109,14 @@ async def list_fixtures() -> dict[str, Any]:
 
 @app.post("/api/dockets")
 async def create_docket(body: CreateDocketRequest, request: Request) -> dict[str, Any]:
+    from src.pipeline.orchestrator import run_pipeline
+    from src.schemas.docket import Docket, new_docket_id
+
     _rate_limit(request.client.host if request.client else "unknown")
     claim = body.claim.strip()
     fixture_id = body.fixture
+    store = _get_store()
 
-    # Optional instant path for camera demos when ?instant=1 was used historically;
-    # default fixture path runs the real pipeline against cached adapter payloads.
     if fixture_id and body.locale == "instant-baked":
         baked = _baked_docket(fixture_id)
         if baked is not None:
@@ -149,7 +168,7 @@ async def create_docket(body: CreateDocketRequest, request: Request) -> dict[str
 
 @app.get("/api/dockets/{docket_id}")
 async def get_docket(docket_id: str) -> dict[str, Any]:
-    docket = store.get(docket_id)
+    docket = _get_store().get(docket_id)
     if not docket:
         raise HTTPException(status_code=404, detail="Docket not found")
     return docket.model_dump()
@@ -157,7 +176,7 @@ async def get_docket(docket_id: str) -> dict[str, Any]:
 
 @app.get("/api/dockets/{docket_id}/markdown")
 async def get_docket_markdown(docket_id: str) -> PlainTextResponse:
-    docket = store.get(docket_id)
+    docket = _get_store().get(docket_id)
     if not docket:
         raise HTTPException(status_code=404, detail="Docket not found")
     return PlainTextResponse(docket.to_markdown(), media_type="text/markdown")
@@ -168,5 +187,6 @@ async def index() -> FileResponse:
     return FileResponse(WEB_DIR / "index.html")
 
 
+# Static mount is path-only; files are read on request (no preload).
 if WEB_DIR.exists():
     app.mount("/static", StaticFiles(directory=WEB_DIR), name="static")

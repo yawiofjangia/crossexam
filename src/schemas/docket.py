@@ -58,7 +58,7 @@ class Confidence(BaseModel):
 
 class AdapterDiag(BaseModel):
     source_id: str
-    status: Literal["ok", "timeout", "error", "circuit_open", "skipped"]
+    status: Literal["ok", "timeout", "failed", "error", "circuit_open", "skipped"]
     elapsed_ms: int = 0
     hits: int = 0
     detail: str = ""
