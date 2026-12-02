@@ -194,7 +194,7 @@ async function startDocket() {
     });
     const data = await res.json();
     if (!res.ok) {
-      statusEl.textContent = data.detail || "Request failed";
+      statusEl.textContent = data.message || data.detail || "Request failed";
       runBtn.disabled = false;
       return;
     }

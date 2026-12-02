@@ -16,7 +16,7 @@ from typing import Any
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, PlainTextResponse
+from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -48,20 +48,49 @@ def _get_store():
     return _store
 
 
-# --- simple IP token bucket -------------------------------------------------
+# --- simple IP sliding window (live builds only) ----------------------------
 _buckets: dict[str, deque[float]] = defaultdict(deque)
-RATE_LIMIT = 20  # requests
+RATE_LIMIT = 12  # live (non-fixture) POSTs per window
 RATE_WINDOW = 60.0  # seconds
+# Fixture / instant-baked demo clicks are exempt so judges can re-run freely.
 
 
-def _rate_limit(ip: str) -> None:
+def _client_ip(request: Request) -> str:
+    return request.client.host if request.client else "unknown"
+
+
+def _reset_rate_limits() -> None:
+    """Test helper: clear in-memory buckets."""
+    _buckets.clear()
+
+
+def _check_rate_limit(ip: str) -> tuple[bool, int]:
+    """Return (allowed, retry_after_seconds). Mutates bucket on allow."""
     now = time.time()
     q = _buckets[ip]
     while q and now - q[0] > RATE_WINDOW:
         q.popleft()
     if len(q) >= RATE_LIMIT:
-        raise HTTPException(status_code=429, detail="Rate limit exceeded — try again shortly.")
+        retry_after = max(1, int(RATE_WINDOW - (now - q[0])) + 1)
+        return False, retry_after
     q.append(now)
+    return True, 0
+
+
+def _rate_limited_response(retry_after: int) -> JSONResponse:
+    return JSONResponse(
+        status_code=429,
+        content={
+            "ok": False,
+            "error": "rate_limited",
+            "message": (
+                "Too many live docket builds from this IP. "
+                "Wait a minute, or use an offline fixture claim (unlimited for demos)."
+            ),
+            "retry_after_seconds": retry_after,
+        },
+        headers={"Retry-After": str(retry_after)},
+    )
 
 
 class CreateDocketRequest(BaseModel):
@@ -107,15 +136,21 @@ async def list_fixtures() -> dict[str, Any]:
     return {"fixtures": _load_fixture_catalog()}
 
 
-@app.post("/api/dockets")
-async def create_docket(body: CreateDocketRequest, request: Request) -> dict[str, Any]:
+@app.post("/api/dockets", response_model=None)
+async def create_docket(body: CreateDocketRequest, request: Request):
     from src.pipeline.orchestrator import run_pipeline
     from src.schemas.docket import Docket, new_docket_id
 
-    _rate_limit(request.client.host if request.client else "unknown")
     claim = body.claim.strip()
     fixture_id = body.fixture
     store = _get_store()
+
+    # Demo / offline fixtures (incl. instant-baked) skip the live IP budget.
+    demo_path = bool(fixture_id) or body.locale == "instant-baked"
+    if not demo_path:
+        allowed, retry_after = _check_rate_limit(_client_ip(request))
+        if not allowed:
+            return _rate_limited_response(retry_after)
 
     if fixture_id and body.locale == "instant-baked":
         baked = _baked_docket(fixture_id)
