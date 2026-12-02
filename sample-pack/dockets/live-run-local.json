@@ -1,0 +1,284 @@
+{
+  "id": "dock_832c2d240f83",
+  "status": "ready",
+  "claim": {
+    "raw": "mRNA vaccines reduce hospitalization from COVID-19",
+    "canonical": "mRNA vaccines reduce hospitalization from COVID-19"
+  },
+  "sides": {
+    "pro": [
+      {
+        "id": "ev_116b2574fe",
+        "side": "pro",
+        "summary": "Supports: CDC: mRNA vaccines remain effective against hospitalization",
+        "snippet": "CDC: mRNA vaccines remain effective against hospitalization",
+        "url": "https://www.cdc.gov/mmwr/volumes/71/wr/mm7104e2.htm",
+        "source": "hackernews",
+        "score": 0.413,
+        "claim_fragment": "mRNA vaccines reduce hospitalization from COVID-19",
+        "confidence_local": 0.763
+      },
+      {
+        "id": "ev_05d8a69171",
+        "side": "pro",
+        "summary": "Supports: In this study, mRNA COVID-19 vaccines were highly effective against COVID-19-associated hospitalization among adults, with vaccine effectiveness estimates above 85 percent during periods of Alpha and Delta predominance.",
+        "snippet": "In this study, mRNA COVID-19 vaccines were highly effective against COVID-19-associated hospitalization among adults, with vaccine effectiveness estimates above 85 percent during periods of Alpha and Delta predominance.",
+        "url": "https://doi.org/10.1056/NEJMoa2115481",
+        "source": "crossref",
+        "score": 0.283,
+        "claim_fragment": "mRNA vaccines reduce hospitalization from COVID-19",
+        "confidence_local": 0.633
+      },
+      {
+        "id": "ev_551bebe435",
+        "side": "pro",
+        "summary": "Supports: We analyze observational cohorts and find mRNA vaccination associated with large reductions in COVID-19 hospitalization risk after adjusting for age and comorbidities.",
+        "snippet": "We analyze observational cohorts and find mRNA vaccination associated with large reductions in COVID-19 hospitalization risk after adjusting for age and comorbidities. Residual confounding and variant shifts remain limitations.",
+        "url": "http://arxiv.org/abs/2107.00001",
+        "source": "arxiv",
+        "score": 0.238,
+        "claim_fragment": "mRNA vaccines reduce hospitalization from COVID-19",
+        "confidence_local": 0.588
+      },
+      {
+        "id": "ev_239c590e22",
+        "side": "pro",
+        "summary": "Supports: COVID-19 vaccines provide acquired immunity against severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2).",
+        "snippet": "COVID-19 vaccines provide acquired immunity against severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2). Multiple large studies found mRNA vaccines substantially reduce the risk of hospitalization and death from COVID-19, especially before the emergence of later variants with greater immune escape.",
+        "url": "https://en.wikipedia.org/wiki/COVID-19_vaccine",
+        "source": "wikipedia",
+        "score": 0.178,
+        "claim_fragment": "mRNA vaccines reduce hospitalization from COVID-19",
+        "confidence_local": 0.528
+      },
+      {
+        "id": "ev_678a537584",
+        "side": "pro",
+        "summary": "Supports: Peer-reviewed evidence continues to show large reductions in hospitalization among vaccinated cohorts, though absolute risk varies by age and variant.",
+        "snippet": "Peer-reviewed evidence continues to show large reductions in hospitalization among vaccinated cohorts, though absolute risk varies by age and variant.",
+        "url": "https://www.reddit.com/r/science/comments/abc123/study_mrna_shots_cut_covid_hospital_risk/",
+        "source": "reddit",
+        "score": 0.15,
+        "claim_fragment": "mRNA vaccines reduce hospitalization from COVID-19",
+        "confidence_local": 0.5
+      },
+      {
+        "id": "ev_4d304d470a",
+        "side": "pro",
+        "summary": "Supports: Thread discussing waning infection protection vs more durable hospitalization protection after mRNA vaccination.",
+        "snippet": "Thread discussing waning infection protection vs more durable hospitalization protection after mRNA vaccination.",
+        "url": "https://news.ycombinator.com/item?id=29111223",
+        "source": "hackernews",
+        "score": 0.167,
+        "claim_fragment": "mRNA vaccines reduce hospitalization from COVID-19",
+        "confidence_local": 0.517
+      },
+      {
+        "id": "ev_dbe2e466f1",
+        "side": "pro",
+        "summary": "Supports: vaccine designed to provide acquired immunity against SARS-CoV-2",
+        "snippet": "vaccine designed to provide acquired immunity against SARS-CoV-2",
+        "url": "https://www.wikidata.org/wiki/Q87719485",
+        "source": "wikidata",
+        "score": 0.079,
+        "claim_fragment": "mRNA vaccines reduce hospitalization from COVID-19",
+        "confidence_local": 0.429
+      },
+      {
+        "id": "ev_aeee47fbc1",
+        "side": "pro",
+        "summary": "Supports: Protection against SARS-CoV-2 infection waned after full vaccination, although protection against hospital admission remained more durable.",
+        "snippet": "Protection against SARS-CoV-2 infection waned after full vaccination, although protection against hospital admission remained more durable. Booster doses restored protection against severe outcomes.",
+        "url": "https://doi.org/10.1016/S0140-6736(21)02183-8",
+        "source": "crossref",
+        "score": 0.217,
+        "claim_fragment": "mRNA vaccines reduce hospitalization from COVID-19",
+        "confidence_local": 0.567
+      }
+    ],
+    "con": [
+      {
+        "id": "ev_6c5302f0dd",
+        "side": "con",
+        "summary": "Challenges: CDC: mRNA vaccines remain effective against hospitalization",
+        "snippet": "CDC: mRNA vaccines remain effective against hospitalization",
+        "url": "https://www.cdc.gov/mmwr/volumes/71/wr/mm7104e2.htm",
+        "source": "hackernews",
+        "score": 0.413,
+        "claim_fragment": "mRNA vaccines reduce hospitalization from COVID-19",
+        "confidence_local": 0.763
+      },
+      {
+        "id": "ev_275d147238",
+        "side": "con",
+        "summary": "Challenges: In this study, mRNA COVID-19 vaccines were highly effective against COVID-19-associated hospitalization among adults, with vaccine effectiveness estimates above 85 percent during periods of Alpha and Delta predominance.",
+        "snippet": "In this study, mRNA COVID-19 vaccines were highly effective against COVID-19-associated hospitalization among adults, with vaccine effectiveness estimates above 85 percent during periods of Alpha and Delta predominance.",
+        "url": "https://doi.org/10.1056/NEJMoa2115481",
+        "source": "crossref",
+        "score": 0.283,
+        "claim_fragment": "mRNA vaccines reduce hospitalization from COVID-19",
+        "confidence_local": 0.633
+      },
+      {
+        "id": "ev_c3ef9dcdfd",
+        "side": "con",
+        "summary": "Challenges: We analyze observational cohorts and find mRNA vaccination associated with large reductions in COVID-19 hospitalization risk after adjusting for age and comorbidities.",
+        "snippet": "We analyze observational cohorts and find mRNA vaccination associated with large reductions in COVID-19 hospitalization risk after adjusting for age and comorbidities. Residual confounding and variant shifts remain limitations.",
+        "url": "http://arxiv.org/abs/2107.00001",
+        "source": "arxiv",
+        "score": 0.238,
+        "claim_fragment": "mRNA vaccines reduce hospitalization from COVID-19",
+        "confidence_local": 0.588
+      },
+      {
+        "id": "ev_1fbe4e00dd",
+        "side": "con",
+        "summary": "Challenges: COVID-19 vaccines provide acquired immunity against severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2).",
+        "snippet": "COVID-19 vaccines provide acquired immunity against severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2). Multiple large studies found mRNA vaccines substantially reduce the risk of hospitalization and death from COVID-19, especially before the emergence of later variants with greater immune escape.",
+        "url": "https://en.wikipedia.org/wiki/COVID-19_vaccine",
+        "source": "wikipedia",
+        "score": 0.178,
+        "claim_fragment": "mRNA vaccines reduce hospitalization from COVID-19",
+        "confidence_local": 0.528
+      },
+      {
+        "id": "ev_499d819f50",
+        "side": "con",
+        "summary": "Challenges: Peer-reviewed evidence continues to show large reductions in hospitalization among vaccinated cohorts, though absolute risk varies by age and variant.",
+        "snippet": "Peer-reviewed evidence continues to show large reductions in hospitalization among vaccinated cohorts, though absolute risk varies by age and variant.",
+        "url": "https://www.reddit.com/r/science/comments/abc123/study_mrna_shots_cut_covid_hospital_risk/",
+        "source": "reddit",
+        "score": 0.15,
+        "claim_fragment": "mRNA vaccines reduce hospitalization from COVID-19",
+        "confidence_local": 0.5
+      },
+      {
+        "id": "ev_f75debb2cd",
+        "side": "con",
+        "summary": "Challenges: Thread discussing waning infection protection vs more durable hospitalization protection after mRNA vaccination.",
+        "snippet": "Thread discussing waning infection protection vs more durable hospitalization protection after mRNA vaccination.",
+        "url": "https://news.ycombinator.com/item?id=29111223",
+        "source": "hackernews",
+        "score": 0.167,
+        "claim_fragment": "mRNA vaccines reduce hospitalization from COVID-19",
+        "confidence_local": 0.517
+      },
+      {
+        "id": "ev_2e5c121a21",
+        "side": "con",
+        "summary": "Challenges: vaccine designed to provide acquired immunity against SARS-CoV-2",
+        "snippet": "vaccine designed to provide acquired immunity against SARS-CoV-2",
+        "url": "https://www.wikidata.org/wiki/Q87719485",
+        "source": "wikidata",
+        "score": 0.079,
+        "claim_fragment": "mRNA vaccines reduce hospitalization from COVID-19",
+        "confidence_local": 0.429
+      },
+      {
+        "id": "ev_64d6e3490d",
+        "side": "con",
+        "summary": "Challenges: Protection against SARS-CoV-2 infection waned after full vaccination, although protection against hospital admission remained more durable.",
+        "snippet": "Protection against SARS-CoV-2 infection waned after full vaccination, although protection against hospital admission remained more durable. Booster doses restored protection against severe outcomes.",
+        "url": "https://doi.org/10.1016/S0140-6736(21)02183-8",
+        "source": "crossref",
+        "score": 0.217,
+        "claim_fragment": "mRNA vaccines reduce hospitalization from COVID-19",
+        "confidence_local": 0.567
+      }
+    ]
+  },
+  "contradictions": [
+    {
+      "pro_id": "ev_4d304d470a",
+      "con_id": "ev_f75debb2cd",
+      "note": "Same URL cited on both rails: https://news.ycombinator.com/item?id=29111223"
+    },
+    {
+      "pro_id": "ev_239c590e22",
+      "con_id": "ev_1fbe4e00dd",
+      "note": "Same URL cited on both rails: https://en.wikipedia.org/wiki/covid-19_vaccine"
+    },
+    {
+      "pro_id": "ev_05d8a69171",
+      "con_id": "ev_275d147238",
+      "note": "Same URL cited on both rails: https://doi.org/10.1056/nejmoa2115481"
+    },
+    {
+      "pro_id": "ev_aeee47fbc1",
+      "con_id": "ev_64d6e3490d",
+      "note": "Same URL cited on both rails: https://doi.org/10.1016/s0140-6736(21)02183-8"
+    },
+    {
+      "pro_id": "ev_678a537584",
+      "con_id": "ev_499d819f50",
+      "note": "Same URL cited on both rails: https://www.reddit.com/r/science/comments/abc123/study_mrna_shots_cut_covid_hospital_risk"
+    },
+    {
+      "pro_id": "ev_551bebe435",
+      "con_id": "ev_c3ef9dcdfd",
+      "note": "Same URL cited on both rails: http://arxiv.org/abs/2107.00001"
+    },
+    {
+      "pro_id": "ev_dbe2e466f1",
+      "con_id": "ev_2e5c121a21",
+      "note": "Same URL cited on both rails: https://www.wikidata.org/wiki/q87719485"
+    },
+    {
+      "pro_id": "ev_116b2574fe",
+      "con_id": "ev_6c5302f0dd",
+      "note": "Same URL cited on both rails: https://www.cdc.gov/mmwr/volumes/71/wr/mm7104e2.htm"
+    }
+  ],
+  "gaps": [],
+  "confidence": {
+    "band": "high",
+    "rationale": "Both rails populated from multiple adapters with limited gaps."
+  },
+  "synthesis_mode": "extractive",
+  "diagnostics": {
+    "adapters": [
+      {
+        "source_id": "wikipedia",
+        "status": "ok",
+        "elapsed_ms": 0,
+        "hits": 9,
+        "detail": ""
+      },
+      {
+        "source_id": "crossref",
+        "status": "ok",
+        "elapsed_ms": 0,
+        "hits": 6,
+        "detail": ""
+      },
+      {
+        "source_id": "arxiv",
+        "status": "ok",
+        "elapsed_ms": 0,
+        "hits": 4,
+        "detail": ""
+      },
+      {
+        "source_id": "hackernews",
+        "status": "ok",
+        "elapsed_ms": 0,
+        "hits": 4,
+        "detail": ""
+      },
+      {
+        "source_id": "reddit",
+        "status": "ok",
+        "elapsed_ms": 0,
+        "hits": 4,
+        "detail": ""
+      }
+    ],
+    "elapsed_ms": 7,
+    "stage": "done",
+    "wall_budget_ms": 45000
+  },
+  "created_at": "2026-12-02T07:10:04.339171+00:00",
+  "source_diversity": 1.0,
+  "both_sides_overlap": 8,
+  "message": null
+}

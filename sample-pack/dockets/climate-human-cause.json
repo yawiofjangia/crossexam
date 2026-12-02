@@ -1,0 +1,284 @@
+{
+  "id": "dock_fixture_climate_human_cause",
+  "status": "ready",
+  "claim": {
+    "raw": "Human activities are the primary cause of observed global warming since the mid-20th century",
+    "canonical": "Human activities are the primary cause of observed global warming since the mid-20th century"
+  },
+  "sides": {
+    "pro": [
+      {
+        "id": "ev_166b3c6f9f",
+        "side": "pro",
+        "summary": "Supports: Detection and attribution studies using climate model ensembles show that greenhouse gas forcing dominates the observed global mean temperature trend since the mid-20th century, with solar and volcanic contributions insu",
+        "snippet": "Detection and attribution studies using climate model ensembles show that greenhouse gas forcing dominates the observed global mean temperature trend since the mid-20th century, with solar and volcanic contributions insufficient to explain the rise.",
+        "url": "http://arxiv.org/abs/2001.00001",
+        "source": "arxiv",
+        "score": 0.317,
+        "claim_fragment": "Human activities are the primary cause of observed global warming since the mid-20th century",
+        "confidence_local": 0.667
+      },
+      {
+        "id": "ev_c7a115d724",
+        "side": "pro",
+        "summary": "Supports: There is a strong scientific consensus that the Earth is warming and that this warming is primarily caused by human activities, especially greenhouse gas emissions from fossil fuels.",
+        "snippet": "There is a strong scientific consensus that the Earth is warming and that this warming is primarily caused by human activities, especially greenhouse gas emissions from fossil fuels. Multiple independent assessments, including IPCC reports, attribute most of the observed warming since the mid-20th century to anthropogenic drivers.",
+        "url": "https://en.wikipedia.org/wiki/Scientific_consensus_on_climate_change",
+        "source": "wikipedia",
+        "score": 0.22,
+        "claim_fragment": "Human activities are the primary cause of observed global warming since the mid-20th century",
+        "confidence_local": 0.57
+      },
+      {
+        "id": "ev_a6c71d9f16",
+        "side": "pro",
+        "summary": "Supports: Uncertainty characterization remains central to climate assessments.",
+        "snippet": "Uncertainty characterization remains central to climate assessments. While attribution of warming to human activities is robust, projections of regional impacts and tipping elements carry larger uncertainty ranges that critics sometimes overstate as undermining the core attribution conclusion.",
+        "url": "https://doi.org/10.1002/wcc.321",
+        "source": "crossref",
+        "score": 0.188,
+        "claim_fragment": "Human activities are the primary cause of observed global warming since the mid-20th century",
+        "confidence_local": 0.538
+      },
+      {
+        "id": "ev_5c003b9426",
+        "side": "pro",
+        "summary": "Supports: Discussion of model-observation discrepancies, aerosol uncertainty, and whether they undermine attribution of warming to human activities.",
+        "snippet": "Discussion of model-observation discrepancies, aerosol uncertainty, and whether they undermine attribution of warming to human activities.",
+        "url": "https://news.ycombinator.com/item?id=25550001",
+        "source": "hackernews",
+        "score": 0.18,
+        "claim_fragment": "Human activities are the primary cause of observed global warming since the mid-20th century",
+        "confidence_local": 0.53
+      },
+      {
+        "id": "ev_40cb759909",
+        "side": "pro",
+        "summary": "Supports: Summary of multiple lines of evidence: greenhouse physics, isotopic signatures of fossil carbon, stratospheric cooling, and model attribution experiments.",
+        "snippet": "Summary of multiple lines of evidence: greenhouse physics, isotopic signatures of fossil carbon, stratospheric cooling, and model attribution experiments.",
+        "url": "https://www.reddit.com/r/climate/comments/aaa111/explainer_humans_cause_warming/",
+        "source": "reddit",
+        "score": 0.109,
+        "claim_fragment": "Human activities are the primary cause of observed global warming since the mid-20th century",
+        "confidence_local": 0.459
+      },
+      {
+        "id": "ev_9fdb3641dd",
+        "side": "pro",
+        "summary": "Supports: IPCC AR6: human influence unequivocal",
+        "snippet": "IPCC AR6: human influence unequivocal",
+        "url": "https://www.ipcc.ch/report/ar6/wg1/",
+        "source": "hackernews",
+        "score": 0.147,
+        "claim_fragment": "Human activities are the primary cause of observed global warming since the mid-20th century",
+        "confidence_local": 0.497
+      },
+      {
+        "id": "ev_036861516a",
+        "side": "pro",
+        "summary": "Supports: It is unequivocal that human influence has warmed the atmosphere, ocean and land.",
+        "snippet": "It is unequivocal that human influence has warmed the atmosphere, ocean and land. Human-induced climate change is already affecting many weather and climate extremes in every region across the globe.",
+        "url": "https://doi.org/10.1017/9781009157896",
+        "source": "crossref",
+        "score": 0.175,
+        "claim_fragment": "Human activities are the primary cause of observed global warming since the mid-20th century",
+        "confidence_local": 0.525
+      },
+      {
+        "id": "ev_10dcceca8b",
+        "side": "pro",
+        "summary": "Supports: While global attribution is robust, regional temperature and precipitation changes can be strongly modulated by internal variability on decadal scales, complicating local causal claims even when the global human signal i",
+        "snippet": "While global attribution is robust, regional temperature and precipitation changes can be strongly modulated by internal variability on decadal scales, complicating local causal claims even when the global human signal is clear.",
+        "url": "http://arxiv.org/abs/1905.00002",
+        "source": "arxiv",
+        "score": 0.167,
+        "claim_fragment": "Human activities are the primary cause of observed global warming since the mid-20th century",
+        "confidence_local": 0.517
+      }
+    ],
+    "con": [
+      {
+        "id": "ev_e18b7de5f6",
+        "side": "con",
+        "summary": "Challenges: Detection and attribution studies using climate model ensembles show that greenhouse gas forcing dominates the observed global mean temperature trend since the mid-20th century, with solar and volcanic contributions insu",
+        "snippet": "Detection and attribution studies using climate model ensembles show that greenhouse gas forcing dominates the observed global mean temperature trend since the mid-20th century, with solar and volcanic contributions insufficient to explain the rise.",
+        "url": "http://arxiv.org/abs/2001.00001",
+        "source": "arxiv",
+        "score": 0.317,
+        "claim_fragment": "Human activities are the primary cause of observed global warming since the mid-20th century",
+        "confidence_local": 0.667
+      },
+      {
+        "id": "ev_9580012223",
+        "side": "con",
+        "summary": "Challenges: There is a strong scientific consensus that the Earth is warming and that this warming is primarily caused by human activities, especially greenhouse gas emissions from fossil fuels.",
+        "snippet": "There is a strong scientific consensus that the Earth is warming and that this warming is primarily caused by human activities, especially greenhouse gas emissions from fossil fuels. Multiple independent assessments, including IPCC reports, attribute most of the observed warming since the mid-20th century to anthropogenic drivers.",
+        "url": "https://en.wikipedia.org/wiki/Scientific_consensus_on_climate_change",
+        "source": "wikipedia",
+        "score": 0.22,
+        "claim_fragment": "Human activities are the primary cause of observed global warming since the mid-20th century",
+        "confidence_local": 0.57
+      },
+      {
+        "id": "ev_c484c7f653",
+        "side": "con",
+        "summary": "Challenges: Uncertainty characterization remains central to climate assessments.",
+        "snippet": "Uncertainty characterization remains central to climate assessments. While attribution of warming to human activities is robust, projections of regional impacts and tipping elements carry larger uncertainty ranges that critics sometimes overstate as undermining the core attribution conclusion.",
+        "url": "https://doi.org/10.1002/wcc.321",
+        "source": "crossref",
+        "score": 0.188,
+        "claim_fragment": "Human activities are the primary cause of observed global warming since the mid-20th century",
+        "confidence_local": 0.538
+      },
+      {
+        "id": "ev_a98ff2cfab",
+        "side": "con",
+        "summary": "Challenges: Discussion of model-observation discrepancies, aerosol uncertainty, and whether they undermine attribution of warming to human activities.",
+        "snippet": "Discussion of model-observation discrepancies, aerosol uncertainty, and whether they undermine attribution of warming to human activities.",
+        "url": "https://news.ycombinator.com/item?id=25550001",
+        "source": "hackernews",
+        "score": 0.18,
+        "claim_fragment": "Human activities are the primary cause of observed global warming since the mid-20th century",
+        "confidence_local": 0.53
+      },
+      {
+        "id": "ev_256bc53436",
+        "side": "con",
+        "summary": "Challenges: Summary of multiple lines of evidence: greenhouse physics, isotopic signatures of fossil carbon, stratospheric cooling, and model attribution experiments.",
+        "snippet": "Summary of multiple lines of evidence: greenhouse physics, isotopic signatures of fossil carbon, stratospheric cooling, and model attribution experiments.",
+        "url": "https://www.reddit.com/r/climate/comments/aaa111/explainer_humans_cause_warming/",
+        "source": "reddit",
+        "score": 0.109,
+        "claim_fragment": "Human activities are the primary cause of observed global warming since the mid-20th century",
+        "confidence_local": 0.459
+      },
+      {
+        "id": "ev_5523517e40",
+        "side": "con",
+        "summary": "Challenges: IPCC AR6: human influence unequivocal",
+        "snippet": "IPCC AR6: human influence unequivocal",
+        "url": "https://www.ipcc.ch/report/ar6/wg1/",
+        "source": "hackernews",
+        "score": 0.147,
+        "claim_fragment": "Human activities are the primary cause of observed global warming since the mid-20th century",
+        "confidence_local": 0.497
+      },
+      {
+        "id": "ev_c3f2239112",
+        "side": "con",
+        "summary": "Challenges: It is unequivocal that human influence has warmed the atmosphere, ocean and land.",
+        "snippet": "It is unequivocal that human influence has warmed the atmosphere, ocean and land. Human-induced climate change is already affecting many weather and climate extremes in every region across the globe.",
+        "url": "https://doi.org/10.1017/9781009157896",
+        "source": "crossref",
+        "score": 0.175,
+        "claim_fragment": "Human activities are the primary cause of observed global warming since the mid-20th century",
+        "confidence_local": 0.525
+      },
+      {
+        "id": "ev_197b2fbe1f",
+        "side": "con",
+        "summary": "Challenges: While global attribution is robust, regional temperature and precipitation changes can be strongly modulated by internal variability on decadal scales, complicating local causal claims even when the global human signal i",
+        "snippet": "While global attribution is robust, regional temperature and precipitation changes can be strongly modulated by internal variability on decadal scales, complicating local causal claims even when the global human signal is clear.",
+        "url": "http://arxiv.org/abs/1905.00002",
+        "source": "arxiv",
+        "score": 0.167,
+        "claim_fragment": "Human activities are the primary cause of observed global warming since the mid-20th century",
+        "confidence_local": 0.517
+      }
+    ]
+  },
+  "contradictions": [
+    {
+      "pro_id": "ev_166b3c6f9f",
+      "con_id": "ev_e18b7de5f6",
+      "note": "Same URL cited on both rails: http://arxiv.org/abs/2001.00001"
+    },
+    {
+      "pro_id": "ev_40cb759909",
+      "con_id": "ev_256bc53436",
+      "note": "Same URL cited on both rails: https://www.reddit.com/r/climate/comments/aaa111/explainer_humans_cause_warming"
+    },
+    {
+      "pro_id": "ev_10dcceca8b",
+      "con_id": "ev_197b2fbe1f",
+      "note": "Same URL cited on both rails: http://arxiv.org/abs/1905.00002"
+    },
+    {
+      "pro_id": "ev_9fdb3641dd",
+      "con_id": "ev_5523517e40",
+      "note": "Same URL cited on both rails: https://www.ipcc.ch/report/ar6/wg1"
+    },
+    {
+      "pro_id": "ev_a6c71d9f16",
+      "con_id": "ev_c484c7f653",
+      "note": "Same URL cited on both rails: https://doi.org/10.1002/wcc.321"
+    },
+    {
+      "pro_id": "ev_036861516a",
+      "con_id": "ev_c3f2239112",
+      "note": "Same URL cited on both rails: https://doi.org/10.1017/9781009157896"
+    },
+    {
+      "pro_id": "ev_c7a115d724",
+      "con_id": "ev_9580012223",
+      "note": "Same URL cited on both rails: https://en.wikipedia.org/wiki/scientific_consensus_on_climate_change"
+    },
+    {
+      "pro_id": "ev_5c003b9426",
+      "con_id": "ev_a98ff2cfab",
+      "note": "Same URL cited on both rails: https://news.ycombinator.com/item?id=25550001"
+    }
+  ],
+  "gaps": [],
+  "confidence": {
+    "band": "high",
+    "rationale": "Both rails populated from multiple adapters with limited gaps."
+  },
+  "synthesis_mode": "extractive",
+  "diagnostics": {
+    "adapters": [
+      {
+        "source_id": "wikipedia",
+        "status": "ok",
+        "elapsed_ms": 0,
+        "hits": 9,
+        "detail": ""
+      },
+      {
+        "source_id": "crossref",
+        "status": "ok",
+        "elapsed_ms": 0,
+        "hits": 6,
+        "detail": ""
+      },
+      {
+        "source_id": "arxiv",
+        "status": "ok",
+        "elapsed_ms": 0,
+        "hits": 4,
+        "detail": ""
+      },
+      {
+        "source_id": "hackernews",
+        "status": "ok",
+        "elapsed_ms": 0,
+        "hits": 4,
+        "detail": ""
+      },
+      {
+        "source_id": "reddit",
+        "status": "ok",
+        "elapsed_ms": 0,
+        "hits": 4,
+        "detail": ""
+      }
+    ],
+    "elapsed_ms": 3,
+    "stage": "done",
+    "wall_budget_ms": 45000
+  },
+  "created_at": "2026-12-01T10:36:13.733215+00:00",
+  "source_diversity": 0.9,
+  "both_sides_overlap": 8,
+  "message": null
+}
