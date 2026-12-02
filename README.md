@@ -37,12 +37,19 @@ pytest -q
 # offline end-to-end smoke (fixture claim → docket file)
 bash scripts/smoke_live.sh
 
-# API + UI
+# chaos smoke: one adapter forced to fail → degraded (not crash)
+bash scripts/smoke_degraded.sh
+
+# API + UI (same start command as render.yaml)
 uvicorn src.api.app:app --host 0.0.0.0 --port 8000
 # open http://127.0.0.1:8000
 ```
 
-Offline fixture buttons in the UI run the real pipeline against cached adapter payloads under `fixtures/cached/` (no API keys, no network).
+First viewport: brand, claim box, **Build docket**, and **Prefill demo claim**. Offline fixtures live in a collapsed section and run the real pipeline against cached adapter payloads under `fixtures/cached/` (no API keys, no network).
+
+### Deploy (Render free)
+
+`render.yaml` is ready. A human must still: create a Render account → connect the public GitHub repo → create the Web Service (or apply the blueprint) → confirm `/health`. Do not require `LLM_API_KEY`.
 
 ### Useful endpoints
 

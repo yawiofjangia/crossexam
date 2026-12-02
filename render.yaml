@@ -1,0 +1,17 @@
+# CrossExam — Render free web service blueprint (do not auto-deploy from this VM).
+# A human must: create a Render account, connect the public GitHub repo, then apply
+# this blueprint or create a Web Service that points at this repo with the commands below.
+services:
+  - type: web
+    name: crossexam
+    runtime: python
+    plan: free
+    buildCommand: pip install -e .
+    startCommand: uvicorn src.api.app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.0"
+      # Optional — leave unset for extractive synthesis (recommended for free tier).
+      - key: LLM_API_KEY
+        sync: false

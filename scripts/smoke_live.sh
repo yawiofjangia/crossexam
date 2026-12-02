@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # End-to-end smoke: offline fixture pipeline → valid docket JSON (+ markdown).
+# Both rails must be non-empty with real http(s) URLs.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
@@ -7,8 +8,6 @@ cd "$ROOT"
 export PYTHONPATH="$ROOT"
 OUT_DIR="${ROOT}/dockets"
 mkdir -p "$OUT_DIR"
-OUT_JSON="${OUT_DIR}/smoke_mrna-hospitalization.json"
-OUT_MD="${OUT_DIR}/smoke_mrna-hospitalization.md"
 
 python3 - <<'PY'
 import asyncio, json, sys
@@ -16,8 +15,7 @@ from pathlib import Path
 
 from src.pipeline.orchestrator import run_pipeline
 
-ROOT = Path(__file__).resolve().parent if False else Path.cwd()
-# script runs with cwd=ROOT
+ROOT = Path.cwd()
 
 async def main():
     docket = await run_pipeline(
