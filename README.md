@@ -6,6 +6,24 @@ Paste a factual claim. CrossExam fans out **dual-rail** source gatherers (suppor
 
 Built for the Zyrelyx Global AI Hackathon (Dec 1–7, 2026): free/public APIs only; optional LLM never required.
 
+## For judges — 60-second tour
+
+1. Open **https://crossexam.onrender.com** (Render free; first hit may cold-start ~30–60s).
+2. Click **Prefill demo claim** → **Build docket** (or expand Offline fixtures and click a canned claim for a faster, offline-safe run).
+3. Watch the **Prosecutor** and **Defense** rails gather in parallel, then open the docket.
+4. Look for: two rails with citations, **confidence** band, **contradictions**, **gaps**, and collapsed **diagnostics** (adapter ok/failed/timeout).
+5. Export Markdown / JSON from the docket footer.
+
+Local (same path as the live service):
+
+```bash
+pip install -e ".[dev]"
+uvicorn src.api.app:app --host 0.0.0.0 --port 8000
+# open http://127.0.0.1:8000
+```
+
+Repo: https://github.com/yawiofjangia/crossexam · Sample dockets: `sample-pack/` (or `bash scripts/build_sample_pack.sh` → `dist/crossexam-sample-pack.zip`).
+
 ## Architecture (short)
 
 ```
