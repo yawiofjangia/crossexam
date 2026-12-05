@@ -1,5 +1,5 @@
 {
-  "id": "dock_832c2d240f83",
+  "id": "dock_c1e99e95b315",
   "status": "ready",
   "claim": {
     "raw": "mRNA vaccines reduce hospitalization from COVID-19",
@@ -8,7 +8,7 @@
   "sides": {
     "pro": [
       {
-        "id": "ev_116b2574fe",
+        "id": "ev_6ca3ad88a8",
         "side": "pro",
         "summary": "Supports: CDC: mRNA vaccines remain effective against hospitalization",
         "snippet": "CDC: mRNA vaccines remain effective against hospitalization",
@@ -19,7 +19,7 @@
         "confidence_local": 0.763
       },
       {
-        "id": "ev_05d8a69171",
+        "id": "ev_28705c8f21",
         "side": "pro",
         "summary": "Supports: In this study, mRNA COVID-19 vaccines were highly effective against COVID-19-associated hospitalization among adults, with vaccine effectiveness estimates above 85 percent during periods of Alpha and Delta predominance.",
         "snippet": "In this study, mRNA COVID-19 vaccines were highly effective against COVID-19-associated hospitalization among adults, with vaccine effectiveness estimates above 85 percent during periods of Alpha and Delta predominance.",
@@ -30,7 +30,7 @@
         "confidence_local": 0.633
       },
       {
-        "id": "ev_551bebe435",
+        "id": "ev_48f0c56176",
         "side": "pro",
         "summary": "Supports: We analyze observational cohorts and find mRNA vaccination associated with large reductions in COVID-19 hospitalization risk after adjusting for age and comorbidities.",
         "snippet": "We analyze observational cohorts and find mRNA vaccination associated with large reductions in COVID-19 hospitalization risk after adjusting for age and comorbidities. Residual confounding and variant shifts remain limitations.",
@@ -41,7 +41,7 @@
         "confidence_local": 0.588
       },
       {
-        "id": "ev_239c590e22",
+        "id": "ev_503ab534ca",
         "side": "pro",
         "summary": "Supports: COVID-19 vaccines provide acquired immunity against severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2).",
         "snippet": "COVID-19 vaccines provide acquired immunity against severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2). Multiple large studies found mRNA vaccines substantially reduce the risk of hospitalization and death from COVID-19, especially before the emergence of later variants with greater immune escape.",
@@ -52,7 +52,7 @@
         "confidence_local": 0.528
       },
       {
-        "id": "ev_678a537584",
+        "id": "ev_e155d5a823",
         "side": "pro",
         "summary": "Supports: Peer-reviewed evidence continues to show large reductions in hospitalization among vaccinated cohorts, though absolute risk varies by age and variant.",
         "snippet": "Peer-reviewed evidence continues to show large reductions in hospitalization among vaccinated cohorts, though absolute risk varies by age and variant.",
@@ -63,7 +63,7 @@
         "confidence_local": 0.5
       },
       {
-        "id": "ev_4d304d470a",
+        "id": "ev_32ae8ed201",
         "side": "pro",
         "summary": "Supports: Thread discussing waning infection protection vs more durable hospitalization protection after mRNA vaccination.",
         "snippet": "Thread discussing waning infection protection vs more durable hospitalization protection after mRNA vaccination.",
@@ -74,7 +74,7 @@
         "confidence_local": 0.517
       },
       {
-        "id": "ev_dbe2e466f1",
+        "id": "ev_0563a6981c",
         "side": "pro",
         "summary": "Supports: vaccine designed to provide acquired immunity against SARS-CoV-2",
         "snippet": "vaccine designed to provide acquired immunity against SARS-CoV-2",
@@ -85,7 +85,7 @@
         "confidence_local": 0.429
       },
       {
-        "id": "ev_aeee47fbc1",
+        "id": "ev_82dffe184a",
         "side": "pro",
         "summary": "Supports: Protection against SARS-CoV-2 infection waned after full vaccination, although protection against hospital admission remained more durable.",
         "snippet": "Protection against SARS-CoV-2 infection waned after full vaccination, although protection against hospital admission remained more durable. Booster doses restored protection against severe outcomes.",
@@ -98,7 +98,7 @@
     ],
     "con": [
       {
-        "id": "ev_6c5302f0dd",
+        "id": "ev_90ff0779bb",
         "side": "con",
         "summary": "Challenges: CDC: mRNA vaccines remain effective against hospitalization",
         "snippet": "CDC: mRNA vaccines remain effective against hospitalization",
@@ -109,7 +109,7 @@
         "confidence_local": 0.763
       },
       {
-        "id": "ev_275d147238",
+        "id": "ev_e3fc231a4d",
         "side": "con",
         "summary": "Challenges: In this study, mRNA COVID-19 vaccines were highly effective against COVID-19-associated hospitalization among adults, with vaccine effectiveness estimates above 85 percent during periods of Alpha and Delta predominance.",
         "snippet": "In this study, mRNA COVID-19 vaccines were highly effective against COVID-19-associated hospitalization among adults, with vaccine effectiveness estimates above 85 percent during periods of Alpha and Delta predominance.",
@@ -120,7 +120,7 @@
         "confidence_local": 0.633
       },
       {
-        "id": "ev_c3ef9dcdfd",
+        "id": "ev_22934096e6",
         "side": "con",
         "summary": "Challenges: We analyze observational cohorts and find mRNA vaccination associated with large reductions in COVID-19 hospitalization risk after adjusting for age and comorbidities.",
         "snippet": "We analyze observational cohorts and find mRNA vaccination associated with large reductions in COVID-19 hospitalization risk after adjusting for age and comorbidities. Residual confounding and variant shifts remain limitations.",
@@ -131,7 +131,7 @@
         "confidence_local": 0.588
       },
       {
-        "id": "ev_1fbe4e00dd",
+        "id": "ev_8a992db546",
         "side": "con",
         "summary": "Challenges: COVID-19 vaccines provide acquired immunity against severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2).",
         "snippet": "COVID-19 vaccines provide acquired immunity against severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2). Multiple large studies found mRNA vaccines substantially reduce the risk of hospitalization and death from COVID-19, especially before the emergence of later variants with greater immune escape.",
@@ -142,7 +142,7 @@
         "confidence_local": 0.528
       },
       {
-        "id": "ev_499d819f50",
+        "id": "ev_5058bfa314",
         "side": "con",
         "summary": "Challenges: Peer-reviewed evidence continues to show large reductions in hospitalization among vaccinated cohorts, though absolute risk varies by age and variant.",
         "snippet": "Peer-reviewed evidence continues to show large reductions in hospitalization among vaccinated cohorts, though absolute risk varies by age and variant.",
@@ -153,7 +153,7 @@
         "confidence_local": 0.5
       },
       {
-        "id": "ev_f75debb2cd",
+        "id": "ev_21af2a7803",
         "side": "con",
         "summary": "Challenges: Thread discussing waning infection protection vs more durable hospitalization protection after mRNA vaccination.",
         "snippet": "Thread discussing waning infection protection vs more durable hospitalization protection after mRNA vaccination.",
@@ -164,7 +164,7 @@
         "confidence_local": 0.517
       },
       {
-        "id": "ev_2e5c121a21",
+        "id": "ev_f590aa4ea3",
         "side": "con",
         "summary": "Challenges: vaccine designed to provide acquired immunity against SARS-CoV-2",
         "snippet": "vaccine designed to provide acquired immunity against SARS-CoV-2",
@@ -175,7 +175,7 @@
         "confidence_local": 0.429
       },
       {
-        "id": "ev_64d6e3490d",
+        "id": "ev_8ff572d876",
         "side": "con",
         "summary": "Challenges: Protection against SARS-CoV-2 infection waned after full vaccination, although protection against hospital admission remained more durable.",
         "snippet": "Protection against SARS-CoV-2 infection waned after full vaccination, although protection against hospital admission remained more durable. Booster doses restored protection against severe outcomes.",
@@ -189,44 +189,44 @@
   },
   "contradictions": [
     {
-      "pro_id": "ev_4d304d470a",
-      "con_id": "ev_f75debb2cd",
+      "pro_id": "ev_32ae8ed201",
+      "con_id": "ev_21af2a7803",
       "note": "Same URL cited on both rails: https://news.ycombinator.com/item?id=29111223"
     },
     {
-      "pro_id": "ev_239c590e22",
-      "con_id": "ev_1fbe4e00dd",
-      "note": "Same URL cited on both rails: https://en.wikipedia.org/wiki/covid-19_vaccine"
-    },
-    {
-      "pro_id": "ev_05d8a69171",
-      "con_id": "ev_275d147238",
+      "pro_id": "ev_28705c8f21",
+      "con_id": "ev_e3fc231a4d",
       "note": "Same URL cited on both rails: https://doi.org/10.1056/nejmoa2115481"
     },
     {
-      "pro_id": "ev_aeee47fbc1",
-      "con_id": "ev_64d6e3490d",
-      "note": "Same URL cited on both rails: https://doi.org/10.1016/s0140-6736(21)02183-8"
+      "pro_id": "ev_503ab534ca",
+      "con_id": "ev_8a992db546",
+      "note": "Same URL cited on both rails: https://en.wikipedia.org/wiki/covid-19_vaccine"
     },
     {
-      "pro_id": "ev_678a537584",
-      "con_id": "ev_499d819f50",
+      "pro_id": "ev_e155d5a823",
+      "con_id": "ev_5058bfa314",
       "note": "Same URL cited on both rails: https://www.reddit.com/r/science/comments/abc123/study_mrna_shots_cut_covid_hospital_risk"
     },
     {
-      "pro_id": "ev_551bebe435",
-      "con_id": "ev_c3ef9dcdfd",
-      "note": "Same URL cited on both rails: http://arxiv.org/abs/2107.00001"
-    },
-    {
-      "pro_id": "ev_dbe2e466f1",
-      "con_id": "ev_2e5c121a21",
+      "pro_id": "ev_0563a6981c",
+      "con_id": "ev_f590aa4ea3",
       "note": "Same URL cited on both rails: https://www.wikidata.org/wiki/q87719485"
     },
     {
-      "pro_id": "ev_116b2574fe",
-      "con_id": "ev_6c5302f0dd",
+      "pro_id": "ev_6ca3ad88a8",
+      "con_id": "ev_90ff0779bb",
       "note": "Same URL cited on both rails: https://www.cdc.gov/mmwr/volumes/71/wr/mm7104e2.htm"
+    },
+    {
+      "pro_id": "ev_48f0c56176",
+      "con_id": "ev_22934096e6",
+      "note": "Same URL cited on both rails: http://arxiv.org/abs/2107.00001"
+    },
+    {
+      "pro_id": "ev_82dffe184a",
+      "con_id": "ev_8ff572d876",
+      "note": "Same URL cited on both rails: https://doi.org/10.1016/s0140-6736(21)02183-8"
     }
   ],
   "gaps": [],
@@ -273,11 +273,11 @@
         "detail": ""
       }
     ],
-    "elapsed_ms": 7,
+    "elapsed_ms": 4,
     "stage": "done",
     "wall_budget_ms": 45000
   },
-  "created_at": "2026-12-02T07:10:04.339171+00:00",
+  "created_at": "2026-12-05T22:19:25.353149+00:00",
   "source_diversity": 1.0,
   "both_sides_overlap": 8,
   "message": null

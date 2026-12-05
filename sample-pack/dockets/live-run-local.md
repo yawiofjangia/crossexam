@@ -1,4 +1,4 @@
-# Evidence Docket — dock_832c2d240f83
+# Evidence Docket — dock_c1e99e95b315
 
 **Status:** ready  
 **Claim:** mRNA vaccines reduce hospitalization from COVID-19  
@@ -77,18 +77,18 @@
 
 ## Contradictions
 
-- Same URL cited on both rails: https://news.ycombinator.com/item?id=29111223 (`ev_4d304d470a` ↔ `ev_f75debb2cd`)
-- Same URL cited on both rails: https://en.wikipedia.org/wiki/covid-19_vaccine (`ev_239c590e22` ↔ `ev_1fbe4e00dd`)
-- Same URL cited on both rails: https://doi.org/10.1056/nejmoa2115481 (`ev_05d8a69171` ↔ `ev_275d147238`)
-- Same URL cited on both rails: https://doi.org/10.1016/s0140-6736(21)02183-8 (`ev_aeee47fbc1` ↔ `ev_64d6e3490d`)
-- Same URL cited on both rails: https://www.reddit.com/r/science/comments/abc123/study_mrna_shots_cut_covid_hospital_risk (`ev_678a537584` ↔ `ev_499d819f50`)
-- Same URL cited on both rails: http://arxiv.org/abs/2107.00001 (`ev_551bebe435` ↔ `ev_c3ef9dcdfd`)
-- Same URL cited on both rails: https://www.wikidata.org/wiki/q87719485 (`ev_dbe2e466f1` ↔ `ev_2e5c121a21`)
-- Same URL cited on both rails: https://www.cdc.gov/mmwr/volumes/71/wr/mm7104e2.htm (`ev_116b2574fe` ↔ `ev_6c5302f0dd`)
+- Same URL cited on both rails: https://news.ycombinator.com/item?id=29111223 (`ev_32ae8ed201` ↔ `ev_21af2a7803`)
+- Same URL cited on both rails: https://doi.org/10.1056/nejmoa2115481 (`ev_28705c8f21` ↔ `ev_e3fc231a4d`)
+- Same URL cited on both rails: https://en.wikipedia.org/wiki/covid-19_vaccine (`ev_503ab534ca` ↔ `ev_8a992db546`)
+- Same URL cited on both rails: https://www.reddit.com/r/science/comments/abc123/study_mrna_shots_cut_covid_hospital_risk (`ev_e155d5a823` ↔ `ev_5058bfa314`)
+- Same URL cited on both rails: https://www.wikidata.org/wiki/q87719485 (`ev_0563a6981c` ↔ `ev_f590aa4ea3`)
+- Same URL cited on both rails: https://www.cdc.gov/mmwr/volumes/71/wr/mm7104e2.htm (`ev_6ca3ad88a8` ↔ `ev_90ff0779bb`)
+- Same URL cited on both rails: http://arxiv.org/abs/2107.00001 (`ev_48f0c56176` ↔ `ev_22934096e6`)
+- Same URL cited on both rails: https://doi.org/10.1016/s0140-6736(21)02183-8 (`ev_82dffe184a` ↔ `ev_8ff572d876`)
 
 ## Diagnostics
 
-Elapsed: 7 ms
+Elapsed: 4 ms
 
 - `wikipedia`: ok hits=9 (0 ms) 
 - `crossref`: ok hits=6 (0 ms) 
